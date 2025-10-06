@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía - Práctica Calificada</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .card-content {
+            margin-top: 15px;
+        }
+        
+        .feature-list {
+            list-style-type: none;
+        }
+        
+        .feature-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .feature-list li:before {
+            content: "•";
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .highlight {
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .code-example {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        
+        .students-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .student {
+            background-color: var(--light);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            flex: 1;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--dark);
+            opacity: 0.7;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--dark);
+            opacity: 0.7;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">UNIVERSIDAD CONTINENTAL</div>
+                <div>
+                    <h1>Práctica Calificada - Nota 2 Consolidado 1</h1>
+                    <div class="subtitle">Construcción del Software - 2025</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="info-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🌍</div>
+                    <div class="card-title">Ejercicio 1: Clase Planeta</div>
+                </div>
+                <div class="card-content">
+                    <p>Modela un planeta del sistema solar con sus características principales.</p>
+                    
+                    <div class="highlight">
+                        <strong>Atributos principales:</strong>
+                        <ul class="feature-list">
+                            <li>Nombre, cantidad de satélites</li>
+                            <li>Masa, volumen y diámetro</li>
+                            <li>Distancia media al Sol</li>
+                            <li>Tipo de planeta (GASEOSO, TERRESTRE, ENANO)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight">
+                        <strong>Funcionalidades:</strong>
+                        <ul class="feature-list">
+                            <li>Cálculo de densidad</li>
+                            <li>Determinar si es planeta exterior</li>
+                            <li>Impresión de datos del planeta</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="code-example">
+                        # Ejemplo de uso<br>
+                        tierra = Planeta("Tierra", 1, 5.972e24, 1.08321e12, 12742, 149.6, TipoPlaneta(2, "TERRESTRE"))<br>
+                        print(tierra.calcular_densidad())
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🚗</div>
+                    <div class="card-title">Ejercicio 2: Clase Automóvil</div>
+                </div>
+                <div class="card-content">
+                    <p>Modela un automóvil con sus especificaciones técnicas y funcionalidades.</p>
+                    
+                    <div class="highlight">
+                        <strong>Atributos principales:</strong>
+                        <ul class="feature-list">
+                            <li>Marca, modelo y motor</li>
+                            <li>Tipo de combustible y automóvil</li>
+                            <li>Número de puertas y asientos</li>
+                            <li>Velocidades (máxima y actual)</li>
+                            <li>Color (enumerado)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight">
+                        <strong>Funcionalidades:</strong>
+                        <ul class="feature-list">
+                            <li>Métodos get y set</li>
+                            <li>Cálculo de tiempo estimado de llegada</li>
+                            <li>Mostrar datos del automóvil</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="code-example">
+                        # Ejemplo de uso<br>
+                        auto = Automovil("Toyota", 2022, 2.0, combustible, tipo_auto, 4, 5, 180, Color.AZUL, 80)<br>
+                        tiempo = auto.tiempo_estimado(240)  # 240 km de distancia
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">💰</div>
+                    <div class="card-title">Ejercicio 3: Cuenta Bancaria</div>
+                </div>
+                <div class="card-content">
+                    <p>Sistema de cuentas bancarias con herencia para diferentes tipos de cuenta.</p>
+                    
+                    <div class="highlight">
+                        <strong>Clase base Cuenta:</strong>
+                        <ul class="feature-list">
+                            <li>Saldo, tasa anual</li>
+                            <li>Número de depósitos y retiros</li>
+                            <li>Comisión mensual</li>
+                            <li>Métodos: depositar, retirar, calcular interés</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight">
+                        <strong>Clases derivadas:</strong>
+                        <ul class="feature-list">
+                            <li><strong>CuentaAhorros:</strong> Estado activo/inactivo según saldo</li>
+                            <li><strong>CuentaCorriente:</strong> Gestión de sobregiro</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="code-example">
+                        # Ejemplo de uso<br>
+                        cuenta_ahorro = CuentaAhorros(5000, 5)<br>
+                        cuenta_ahorro.depositar(1000)<br>
+                        cuenta_ahorro.retirar(500)<br>
+                        cuenta_ahorro.imprimir()
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">👥</div>
+                <div class="card-title">Equipo de Desarrollo</div>
+            </div>
+            <div class="card-content">
+                <p>Estudiantes responsables del desarrollo de la práctica:</p>
+                <div class="students-list">
+                    <div class="student">SUDBIE LIMA Denilson Rivaldo</div>
+                    <div class="student">SALAS CALSI Jorge Luis</div>
+                    <div class="student">PAUCCARA HUILLCA Nelson Luis</div>
+                    <div class="student">LEON QUISPE Cristian Hrnerson</div>
+                    <div class="student">GUEVARA GRANDEZ Guido Gabriel</div>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Ejercicios</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">Estudiantes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">20</div>
+                        <div class="stat-label">Puntos totales</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Universidad Continental - Facultad de Ingeniería - EAP Ingeniería de Sistemas e Informática</p>
+            <p>Cusco – Perú 2025</p>
+        </footer>
+    </div>
+</body>
+</html>
